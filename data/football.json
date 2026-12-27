@@ -1,0 +1,9 @@
+{
+  "provider": "API-FOOTBALL",
+  "provider_url": "https://www.api-football.com/",
+  "fetched_at": null,
+  "season": null,
+  "status": "needs_configuration",
+  "leagues": [],
+  "players": []
+}

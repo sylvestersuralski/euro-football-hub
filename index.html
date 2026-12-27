@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101812">
+    <meta name="description" content="European football league tables, club stats, and player comparisons.">
+    <title>Touchline — European football, in focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Touchline home">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>touchline<span class="brand-period">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#leagues">Leagues</a>
+          <a class="nav-link" href="#compare">Compare</a>
+          <a class="nav-link" href="#about">About</a>
+        </nav>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>EUROPEAN FOOTBALL</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE GAME, IN PERSPECTIVE</p>
+            <h1>Every league has<br>its <span>story.</span></h1>
+            <p class="hero-description">Follow the tables, find the numbers, and see how your favourites stack up across Europe.</p>
+            <a class="hero-link" href="#leagues">Explore the leagues <span aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-card" aria-label="Daily update status">
+            <div class="hero-card-top">
+              <span class="status-pill"><span class="status-dot"></span> DAILY BRIEFING</span>
+              <span class="hero-card-icon" aria-hidden="true">✳</span>
+            </div>
+            <p class="hero-card-label">NEXT DATA CHECK</p>
+            <p class="hero-card-time">06<span>:</span>00</p>
+            <div class="hero-card-footer">
+              <span>Copenhagen time</span>
+              <span id="local-date">—</span>
+            </div>
+            <div class="hero-card-rule"></div>
+            <p class="data-updated" id="data-updated">Checking latest data…</p>
+          </div>
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+        </section>
+
+        <section class="content-section" id="leagues">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> YOUR EUROPEAN ROUNDUP</p>
+              <h2>League tables<span class="heading-period">.</span></h2>
+            </div>
+            <label class="select-wrap" for="league-select">
+              <span class="sr-only">Choose a league</span>
+              <select id="league-select">
+                <option value="">Loading leagues…</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+          </div>
+          <div class="table-card">
+            <div class="table-card-heading">
+              <div class="league-title-wrap">
+                <span class="league-emblem" id="league-emblem" aria-hidden="true">⚽</span>
+                <div>
+                  <h3 id="league-name">League table</h3>
+                  <p id="league-subtitle">Current season · Europe</p>
+                </div>
+              </div>
+              <span class="table-updated" id="league-status">—</span>
+            </div>
+            <div class="table-scroll">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Club</th>
+                    <th scope="col">P</th>
+                    <th scope="col">W</th>
+                    <th scope="col">D</th>
+                    <th scope="col">L</th>
+                    <th scope="col">GD</th>
+                    <th scope="col">Pts</th>
+                    <th scope="col" class="form-heading">Form</th>
+                  </tr>
+                </thead>
+                <tbody id="standings-body">
+                  <tr><td class="empty-state" colspan="9">Loading league data…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-legend">
+              <span><i class="legend-dot champions"></i> Champions League places</span>
+              <span><i class="legend-dot relegation"></i> Relegation places</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section compare-section" id="compare">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> THE NUMBERS BEHIND THE GAME</p>
+              <h2>Compare form<span class="heading-period">.</span></h2>
+            </div>
+            <div class="compare-tabs" role="tablist" aria-label="Comparison type">
+              <button class="compare-tab active" type="button" role="tab" aria-selected="true" data-mode="clubs">Clubs</button>
+              <button class="compare-tab" type="button" role="tab" aria-selected="false" data-mode="players">Players</button>
+            </div>
+          </div>
+          <div class="comparison-card">
+            <div class="compare-selectors">
+              <label class="compare-choice" for="entity-a">
+                <span class="choice-label">SIDE A</span>
+                <select id="entity-a"><option value="">Choose a club</option></select>
+              </label>
+              <span class="versus">VS</span>
+              <label class="compare-choice" for="entity-b">
+                <span class="choice-label">SIDE B</span>
+                <select id="entity-b"><option value="">Choose a club</option></select>
+              </label>
+            </div>
+            <div class="comparison-results" id="comparison-results" aria-live="polite">
+              <div class="comparison-empty">
+                <span class="comparison-empty-icon" aria-hidden="true">↔</span>
+                <p>Pick two clubs to compare their season stats.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="note-banner" id="about">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <div>
+            <h3>One place for the whole picture.</h3>
+            <p>Tables and player leaders are refreshed daily at 06:00 Copenhagen time. Coverage depends on the leagues and statistics available from the free data provider.</p>
+          </div>
+          <span class="note-time">CET / CEST</span>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#">
+          <span class="brand-mark" aria-hidden="true">T</span>
+          <span>touchline<span class="brand-period">.</span></span>
+        </a>
+        <p>Independent football data, made easier to follow.</p>
+        <p class="footer-credit">Data via API-FOOTBALL · Times shown in Europe/Copenhagen</p>
+      </footer>
+    </div>
+  </body>
+</html>
