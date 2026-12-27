@@ -13,7 +13,7 @@ To turn on live data:
 1. Create a free API-FOOTBALL account and copy its API key.
 2. In the repository, open **Settings → Secrets and variables → Actions → New repository secret**.
 3. Name the secret `FOOTBALL_API_KEY` and paste the key there. Do not put it in website files or commit it.
-4. Open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source, then run the **Publish Touchline** workflow.
+4. If Pages is not already enabled, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The workflow will then publish automatically on pushes and at its daily refresh time.
 
 The key is only used by the scheduled GitHub Action. It is not sent to visitors' browsers. Until it is configured, the public site shows a setup message and no fabricated results.
 
